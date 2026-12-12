@@ -13,6 +13,8 @@ dependencies = [
     "pdfplumber>=0.11",
     "pydantic>=2.6",
     "pystemmer>=3.2.1",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.14.1",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +26,16 @@ dev = [
 
 [project.scripts]
 civilrag-extract = "civilrag.extract.build:main"
+
+# CPU-only PyTorch. On Linux the default PyPI build bundles CUDA and weighs several GB; the GPU is used
+# later through the vLLM container, not through this environment.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
 
 [tool.setuptools.packages.find]
 where = ["src"]

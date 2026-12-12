@@ -1,0 +1,21 @@
+# Retrieval settings chosen in step 3.
+# Evidence: reports/retrieval.md, scored on data/eval/dev_v0.jsonl (20 questions, 17 that need search).
+# With so few questions, differences of one question (about 6 points) are noise.
+
+router: true            # questions that name an article number go straight to that article
+
+retriever:
+  type: dense           # BM25 + dense RRF scored worse than dense alone for all three embedders
+  embedder: bge-m3
+  model_id: BAAI/bge-m3
+  query_prefix: ""
+  document_prefix: ""
+  max_seq_length: 512
+  top_k: 20             # how many candidates go on to the reranker (step 4)
+
+# Kept for comparison only; revisit in step 4 as a candidate pool for the reranker.
+hybrid:
+  enabled: false
+  sparse_tokenizer: stem
+  rrf_k: 60
+  depth: 50

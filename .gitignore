@@ -14,6 +14,7 @@ htmlcov/
 # Data is versioned with DVC, never with git (set up in Phase 2).
 /data/raw/
 /data/corpus/
+/data/index/
 
 # Secrets and local settings
 .env
