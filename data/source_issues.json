@@ -1,0 +1,32 @@
+[
+  {
+    "id": "art-1022-arabic-paragraphs",
+    "action": "move_ar_paragraphs",
+    "from_article": 1021,
+    "to_article": 1022,
+    "paragraph_prefixes": ["(٢)", "(٣)"],
+    "evidence": "The PDF prints these two paragraphs inside Article 1021's Arabic cell and leaves Article 1022's Arabic cell empty. Article 1021's English has one paragraph; Article 1022's English has three, and its last two match these Arabic paragraphs.",
+    "note": "Paragraph (1) of the Arabic text is missing from the source PDF; paragraphs (2) and (3) were printed under Article 1021 and have been moved here. Check an official copy before relying on this article."
+  },
+  {
+    "id": "art-519-arabic-short",
+    "action": "flag",
+    "article": 519,
+    "evidence": "Rendered page 68: the Arabic cell reads only 'الشركاء غير المديرين ممنوعون من الإدارة وكل اتفاق على غير ذلك باطل'.",
+    "note": "The Arabic text in the source PDF omits the sentence that lets non-managing partners inspect the partnership's books and documents; that sentence appears in the English. Check an official copy before relying on this article."
+  },
+  {
+    "id": "art-1060-arabic-merged",
+    "action": "flag",
+    "article": 1060,
+    "evidence": "Rendered page 154: the Arabic cell runs from the opening of paragraph (1) straight into the end of paragraph (2). The English has both paragraphs, and the PDF highlights the second English paragraph in yellow.",
+    "note": "The Arabic text in the source PDF is incomplete: it lacks the third-party holder's options (pay the debt, redeem the mortgage or abandon the property) and the start of the definition of a third-party holder, both present in the English. Check an official copy before relying on this article."
+  },
+  {
+    "id": "art-970-versions-differ",
+    "action": "flag",
+    "article": 970,
+    "evidence": "The Arabic has three sentences (33-year rule; no acquisition by prescription of state private property, public-sector assets or charitable waqf; the minister may remove encroachments administratively). The English has only the 33-year rule.",
+    "note": "The Arabic and English texts differ: the Arabic includes rules on state private property, public-sector assets and charitable waqf that the English lacks, most likely because the Arabic carries later amendments. Treat the Arabic as authoritative and check an official copy."
+  }
+]

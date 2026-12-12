@@ -1,0 +1,5 @@
+# Keep LF line endings on every OS, so shell scripts and Dockerfiles work inside
+# Linux containers and files hash the same on Windows, WSL and CI.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

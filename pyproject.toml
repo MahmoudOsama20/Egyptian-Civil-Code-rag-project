@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civilrag"
+version = "0.1.0.dev0"
+description = "Arabic legal question answering over the Egyptian Civil Code (retrieval-augmented generation)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pdfplumber>=0.11",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+civilrag-extract = "civilrag.extract.build:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-ra -m 'not slow'"
+markers = ["slow: rebuilds the corpus from the PDF (about 25 s); run with `pytest -m slow`"]
+
+[tool.coverage.run]
+source = ["civilrag"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Arabic text in strings, comments and docstrings is intended, not a confusable-character mistake.
+# SIM108: an if/else block often reads better than a long conditional expression.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["civilrag", "conftest"]

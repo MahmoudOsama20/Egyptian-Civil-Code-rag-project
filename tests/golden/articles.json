@@ -1,0 +1,283 @@
+[
+  {
+    "article_number": 1,
+    "is_repealed": false,
+    "path_en": "Preliminary Chapter: General Provisions › SECTION I: Laws and their Applications › 1. Laws and Rights",
+    "path_ar": "باب تمهيدي: أحكام عامة › الفصل الأول: القانون وتطبيقه › ١- القانون والحق",
+    "paragraphs_ar": [
+      "(١) تسرى النصوص التشريعية على جميع المسائل التي تتناولها هذه النصوص في لفظها أو في فحواها.",
+      "(٢) فإذا لم يوجد نص تشريعي يمكن تطبيقه، حكم القاضي بمقتضى العرف، فإذا لم يوجد، فبمقتضى مبادئ الشريعة الإسلامية، فإذا لم يوجد فبمقتضى مبادئ القانون الطبيعي وقواعد العدالة."
+    ],
+    "paragraphs_en": [
+      "Provisions of laws govern all matters to which these provisions apply in letter or spirit.",
+      "In the absence of a provision of a law that is applicable, the Judge will decide according to custom and in the absence of custom in accordance with the principles of Moslem Law.",
+      "In the absence of such principles, the Judge will apply the principles of natural justice and the rules of equity."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 60,
+    "is_repealed": true,
+    "path_en": "Preliminary Chapter: General Provisions › SECTION II: Persons › Associations",
+    "path_ar": "باب تمهيدي: أحكام عامة › الفصل الثاني: الأشخاص › ٣- الجمعيات",
+    "paragraphs_ar": [],
+    "paragraphs_en": [],
+    "repeal_note_ar": "ألغيت المواد من ٥٤ إلى ٨٠ بالقرار الجمهوري بالقانون رقم ٣٤٨ لسنة ١٩٥٦ الوقائع المصرية عدد ٨٨ مكرر (ج) في ١٩٥٦/١١/٣ ثم ألغي القانون بالقرار الجمهوري رقم ٣٢ لسنة ١٩٦٤ الجريدة الرسمية عدد ٣٧ في ١٢/٣/١٩٦٤.",
+    "repeal_note_en": "Articles 54-80 have been repealed by Presidential Decree."
+  },
+  {
+    "article_number": 142,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 1. Elements of Contracts › Nullity",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › أولا: أركان العقد › البطلان",
+    "paragraphs_ar": [
+      "(١) فى حالتى إبطال العقد وبطلانه يعاد المتعاقدان إلى الحالة التى كانا عليها قبل العقد. فإذا كان هذا مستحيلا جاز الحكم بتعويض معادل.",
+      "(٢) ومع ذلك لا يلزم ناقص الأهلية. إذا ابطل العقد لنقص أهليته. أن يرد غير ما عاد عليه من منفعة بسب تنفيذ العقد."
+    ],
+    "paragraphs_en": [
+      "When a contract is void or annulled, the parties are reinstated in their position prior to the contract. If such reinstatement is impossible, damages equivalent to the loss may be awarded.",
+      "When, however, a contract concluded by a person without legal capacity is annulled by reason of his lack of capacity, he shall only be liable to refund such profits as he derived from the performance of the contract."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 143,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 1. Elements of Contracts › Nullity",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › أولا: أركان العقد › البطلان",
+    "paragraphs_ar": [
+      "إذا كان العقد فى شق منه باطلا أو قابلا للإبطال فهذا الشق وحده هو الذى يبطل. الا إذا تبين أن العقد ما كان ليتم بغير الشق الذى وقع باطلا أو قابلا للإبطال فيبطل العقد كله."
+    ],
+    "paragraphs_en": [
+      "When part of a contract is void or voidable, that part alone will be annulled, unless it is established that the contract would not have been entered into without such a part, in which case the contract will be void as a whole."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 144,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 1. Elements of Contracts › Nullity",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › أولا: أركان العقد › البطلان",
+    "paragraphs_ar": [
+      "إذا كان العقد باطلا أو قابلا للإبطال وتوافرت فيه أركان عقد آخر ، فإن العقد يكون صحيحا بإعتباره العقد الذى توافرت أركانه ، إذا تبين أن نية المتعاقدين كانت تنصرف إلى إبرام هذا العقد."
+    ],
+    "paragraphs_en": [
+      "When a void or voidable contract contains the elements of another contract, the contract will be deemed to be valid to the extent of the other contract, if it appears that the parties intended to conclude such another contract."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 145,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 2. The Effects of a Contract",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › ٢- آثار العقد",
+    "paragraphs_ar": [
+      "ينصرف أثر العقد إلى المتعاقدين والخلف العام. دون إخلال بالقواعد المتعلقة بالميراث ، ما لم يتبين من العقد أو من طبيعة التعامل أو من نص القانون أن هذا الأثر لا ينصرف إلى الخلف العام."
+    ],
+    "paragraphs_en": [
+      "Subject to the rules relating to successions, the effects of a contract apply to the parties and to their universal successors in title, unless it follows from the contract, from the nature of the transaction or from a provision of the law, that the effects of the contract do not pass to the universal successors in title of a party."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 146,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 2. The Effects of a Contract",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › ٢- آثار العقد",
+    "paragraphs_ar": [
+      "إذا أنشأ العقد إلتزامات وحقوقا شخصية تتصل بشئ انتقل بعد ذلك إلى ، خلف خاص ، فإن هذه الإلتزامات والحقوق تنتقل إلى هذا الخلف فى الوقت الذى ينتقل فيه الشئ ، إذا كانت من مستلزماته وكان الخلف الخاص يعلم بها وقت انتقال الشئ إليه."
+    ],
+    "paragraphs_en": [
+      "Obligations and personal rights created by contracts relating to property that has subsequently been transferred to particular successors in title are transferred to such particular successors in title together with the property, when such obligations and rights constitute essential elements of the property and the particular successors in title had knowledge at the time of the transfer of the property to them."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 147,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 2. The Effects of a Contract",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › ٢- آثار العقد",
+    "paragraphs_ar": [
+      "(١) العقد شريعة المتعاقدين ، فلا يجوز نقضه ولا تعديله إلا باتفاق الطرفين ، أو للأسباب التى يقررها القانون.",
+      "(٢) ومع ذلك إذا طرأت حوادث استثنائية عامة لم يكن فى الوسع توقعها وترتب على حدوثها أن تنفيذ الإلتزام التعاقدى ، وان لم يصبح مستحيلا ، صار مرهقا للمدين بحيث يهدده بخسارة فادحة ، جاز للقاضى تبعا للظروف وسد الموازنة بين مصلحة الطرفين أن يرد الإلتزام المرهق إلى الحد المعقول. ويقع باطلا كل اتفاق على خلاف ذلك."
+    ],
+    "paragraphs_en": [
+      "The contract makes the law of the parties. It can be revoked or altered only by mutual consent of the parties or for reasons provided for by law.",
+      "When, however, as a result of exceptional and unpredictable events of a general character, the performance of the contractual obligation, without becoming impossible, becomes excessively onerous in such way as to threaten the debtor with exorbitant loss, the judge may according to the circumstances, and after taking into consideration the interests of both parties, reduce to reasonable limits, the obligation that has become excessive. Any agreement to the contrary is void."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 148,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK I: OBLIGATIONS GENERALLY › CHAPTER I: Sources of Obligations › Section I: Contracts › 2. The Effects of a Contract",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الأول: الالتزامات بوجه عام › الباب الأول: مصادر الالتزام › الفصل الأول: العقد › ٢- آثار العقد",
+    "paragraphs_ar": [
+      "(١) يجب تنفيذ العقد طبقا لما اشتمل عليه وبطريقة تتفق مع ما يوجبه حسن النية.",
+      "(٢) ولا يقتصر العقد على إلزام المتعاقد بما ورد فيه. ولكن يتناول أيضا ما هو من مستلزماته ، وفقا للقانون والعرف والعدالة بحسب طبيعة الإلتزام."
+    ],
+    "paragraphs_en": [
+      "A contract must be performed in accordance with its contents and in compliance with the requirements of good faith.",
+      "A contract binds the contracting party not only as regards its expressed conditions, but also as regards everything which, according to law, usage and equity, is deemed, in view of the nature of the obligation, to be a necessary sequel to the contract."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 443,
+    "is_repealed": false,
+    "path_en": "FIRST PART: OBLIGATIONS OR PERSONAL RIGHTS › BOOK II: SPECIFIC CONTRACTS › Chapter I: Contracts as Regards Ownership › Section I: Sale › 1. Sale in General › Obligations of the Vendor",
+    "path_ar": "القسم الأول: الالتزامات أو الحقوق الشخصية › الكتاب الثاني: العقود المسماة › الباب الأول: العقود التي تقع على الملكية › الفصل الأول: البيع › ١- البيع بوجه عام › التزامات البائع",
+    "paragraphs_ar": [
+      "إذا استحق كل المبيع كان المشتري أن يطلب من البائع:",
+      "١- قيمة المبيع وقت الاستحقاق مع الفوائد القانونية من ذلك الوقت.",
+      "٢- قيمة الثمار التي الزم المشتري بردها لمن استحق المبيع.",
+      "٣- المصروفات النافعة التي لا يستطيع المشتري ان يلزم بها المستحق وكذلك المصروفات الكمالية إذا كان البائع سيئ النية.",
+      "٤- جميع مصروفات دعوى الضمان ودعوى الاستحقاق عدا ما كان المشتري يستطيع أن يتقيه منها لو أخطر البائع بالدعوى طبقا للمادة ٤٤٠.",
+      "٥- وبوجه عام ، تعويض المشتري عما لحقه من خسارة أو فاته من كسب بسبب استحقاق المبيع.",
+      "كل هذا ما لم يكن رجوع المشتري مبنيا على المطالبة بفسخ البيع أو إبطاله."
+    ],
+    "paragraphs_en": [
+      "In case of total dispossession, the purchaser may claim from the vendor:",
+      "i) the value of the thing sold at the time of dispossession, together with legal interest from that time;",
+      "ii) the value of the profits derived from the thing sold that the purchaser has been obliged to restore to the person entitled to the thing;",
+      "iii) all sums usefully spent which he cannot claim from the person entitled to the thing, together with expenditure of a superfluous character if the vendor acted in bad faith;",
+      "iv) all costs incurred in the action upon the warranty and the action of revendication, with the exception of those costs that the purchaser could have avoided by notifying the vendor of the action of revendication, in accordance with Article 440; and",
+      "v) generally, compensation for the losses sustained and profits missed as a result of dispossession of the thing sold.",
+      "Unless in all these cases the purchaser's action against the vendor is based on a demand for dissolution or for annulment of the sale."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 879,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK III: The Principal Real Rights › Chapter I: The Right of Ownership › Section II: Acquisition of Ownership › Acquisition by Inheritance and Winding up of an Estate › The Appointment of an Administrator",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الثالث: الحقوق العينية الأصلية › الباب الأول: حق الملكية › الفصل الثاني: أسباب كسب الملكية › ٢- الميراث وتصفية التركة › تعيين مصف للتركة",
+    "paragraphs_ar": [
+      "(١) على كاتب المحكمة أن يقيد يوما فيوما الأوامر الصادرة بتعين المصفين وبتثبت أوصياء التركة ، فى سجل عام تدون فيه أسماء المورثين بحسب الأوضاع المقررة للفهارس الأبجدية ويجب أن يؤشر فى هامش السجل بكل أمر يصدر بالعزل وبكل ما يقع من تنازل.",
+      "(٢) ويكون لقيد الأمر الصادر بتعيين المصفى من الأثر فى حق الغير الذى يتعامل مع الورثة فى شأن عقارات التركة ما للتأشير المنصوص عليه فى المادة ٩١٤."
+    ],
+    "paragraphs_en": [
+      "The greffier of the Court must enter, day by day, the Court orders as to the appointment of administrators and the confirmation of testamentary executors in a public register, recording the names of the deceased person in accordance with the form prescribed for alphabetical indexes. He must enter in the margin of the register all orders of revocation and all renunciations. The entry of the order as to the appointment of an administrator will, as regards third parties dealing with the heirs in connection with immovable property belonging to the estate, have the same affect as the entry provided for in Article 914."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1022,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK III: The Principal Real Rights › Chapter II: Rights Derived From the Right of Ownership › Section III: Servitudes",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الثالث: الحقوق العينية الأصلية › الباب الثاني: الحقوق المتفرعة عن حق الملكية › الفصل الثالث: حق الارتفاق",
+    "paragraphs_ar": [
+      "(٢) فإذا كان مالك العقار المرتفق به هو المكلف بأن يقوم بتلك الأعمال على نفقته ، كان له دائماً أن يتخلص من هذا التكليف بالتخلي عن العقار المرتفق به كله أو بعضه لمالك العقار المرتفق.",
+      "(٣) وإذا كانت الأعمال نافعة أيضاً لمالك العقار المرتفق به ، كانت نفقة الصيانة على الطرفين كل بنسبة ما يعود عليه من الفائدة."
+    ],
+    "paragraphs_en": [
+      "In the absence of an agreement to the contrary, the cost of the necessary works for the use and preservation of the servitude must be borne by the owner of the dominant tenement.",
+      "If the owner of the servient tenement is responsible for carrying out these works at his own cost, he has always the right to free himself of this burden by abandoning the servient tenement wholly or in part to the owner of the dominant property.",
+      "If the works also benefit the owner of the servient tenement, the cost of upkeep falls on the two parties in proportion to the profit derived by each of them."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1092,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter II: Judgment Charges upon Immovable Property › Section I: The Constitution of a Judgment Charge",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثاني: حق الاختصاص › الفصل الأول: إنشاء حق الاختصاص",
+    "paragraphs_ar": [
+      "(١) يجوز للمدين أن يتظلم من الأمر الصادر بالاختصاص أمام الأمر ، كما يجوز له أن يرفع هذا التظلم إلى المحكمة الابتدائية.",
+      "(٢) ويجب أن يؤشر على هامش القيد بكل أمر أو حكم قضى بإلغاء الأمر الصادر بالاختصاص."
+    ],
+    "paragraphs_en": [
+      "The debtor may lodge an appeal against the order authorizing the judgment charge either before the judge who has given the order or before the Court of First Instance.",
+      "An endorsement must be made, in the margin of the inscription, of any order or of any judgment annulling the order which has authorized the judgment charge."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1093,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter II: Judgment Charges upon Immovable Property › Section I: The Constitution of a Judgment Charge",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثاني: حق الاختصاص › الفصل الأول: إنشاء حق الاختصاص",
+    "paragraphs_ar": [
+      "إذا رفض رئيس المحكمة طلب الاختصاص المقدم من الدائن ، سواء كان الرفض من بادئ الأمر أو بعد تظلم المدين ، جاز للدائن أن يتظلم من أمر الرفض إلى المحكمة الابتدائية."
+    ],
+    "paragraphs_en": [
+      "If, either at the time of the application or as a result of an appeal by the debtor, the President of the Court rejects the application of the creditor for a judgment charge, the creditor may appeal to the Court of First Instance against the order rejecting the application."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1094,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter II: Judgment Charges upon Immovable Property › Section II: The Effects of a Judgment Charge, its Reduction and Extinguishment",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثاني: حق الاختصاص › الفصل الثاني: آثار حق الاختصاص وإنقاصه وانقضاؤه",
+    "paragraphs_ar": [
+      "(١) يجوز لكل ذي مصلحة أن يطلب إنقاص الاختصاص إلى الحد المناسب إذا كانت الأعيان التى رتب عليها هذا الحق تزيد قيمتها على ما يكفى لضمان الدين.",
+      "(٢) ويكون إنقاص الاختصاص إما بقصره على جزء من العقار أو العقارات التى رتب عليها ، أو بنقله إلى عقار أخر تكون قيمته كافية لضمان الدين.",
+      "(٣) والمصروفات اللازمة لإجراء الإنقاص ولو تم بموافقة الدائن تكون على من طلب الإنقاص."
+    ],
+    "paragraphs_en": [
+      "Any interested party may apply for the reduction of the judgment charge to reasonable proportions, if the value of the immovable properties charged therewith is in excess of the amount which is sufficient to secure the debt.",
+      "The reduction of the judgment charge may be operated either by way of restriction of the charge to one part of the immovable or immovables on which it is inscribed or by the transfer of the charge to another immovable the value of which adequately secures the debt.",
+      "The costs required for carrying out the reduction, even if made with the consent of the creditor, are payable by the person who has applied for the reduction."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1095,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter II: Judgment Charges upon Immovable Property › Section II: The Effects of a Judgment Charge, its Reduction and Extinguishment",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثاني: حق الاختصاص › الفصل الثاني: آثار حق الاختصاص وإنقاصه وانقضاؤه",
+    "paragraphs_ar": [
+      "يكون للدائن الذى حصل على حق الاختصاص نفس الحقوق التى للدائن الذى حصل على رهن رسمى ، ويسرى على الاختصاص ما يسرى على الرهن الرسمى من أحكام وبخاصة ما يتعلق وتجديده ومحوه وعدم تجزئة الحق وأثره وانقضائه ، وذلك كله مع عدم الإخلال بما ورد من أحكام خاصة."
+    ],
+    "paragraphs_en": [
+      "A creditor who has obtained a judgment charge has the same rights as a mortgagee who has obtained a mortgage. Subject to any special provision of the law, the judgment charge is governed by the same provisions as a mortgage, especially as regards its inscription, its renewal, its radiation, the indivisibility of the right, its effect and its extinguishment."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1096,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter III: Rights Derived from the Right of Ownership Pledge › Section I: Elements of a Pledge",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثالث: الرهن الحيازى › الفصل الأول: أركان الرهن الحيازى",
+    "paragraphs_ar": [
+      "الرهن الحيازى عقد به يلتزم شخص ، ضمانا الدين عليه أو على غيره ، أن يسلم إلى الدائن أو إلى أجنبى يعينه المتعاقدان ، شيئا يرتب عليه للدائن حقا عينيا يخوله حبس الشيء لحين استيفاء الدين ، وأن يتقدم الدائنين العاديين والدائنين التالين له فى المرتبة فى اقتضاء حقه من ثمن هذا الشيء فى أى يد يكون."
+    ],
+    "paragraphs_en": [
+      "Pledge is a contract by which a person undertakes, as security for his debt or that of a third party, to hand over to the creditor or to a third person chosen by the parties, a thing over which he constitutes, in favor of the creditor, a real right, and by which the creditor is allowed to retain the thing pledged until repayment of the debt and to obtain payment of his claim out of the price of such thing, no matter in whose hands it may be, in preference to unsecured creditors and to creditors following him in rank."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  },
+  {
+    "article_number": 1118,
+    "is_repealed": false,
+    "path_en": "SECOND PART: REAL RIGHTS › BOOK IV: ACCESSORY RIGHTS OR REAL SECURITIES › Chapter III: Rights Derived from the Right of Ownership Pledge › Section IV: Certain Kinds of Pledge › 2. Pledge of a Movable",
+    "path_ar": "القسم الثاني: الحقوق العينية › الكتاب الرابع: الحقوق العينية التبعية أو التأمينات العينية › الباب الثالث: الرهن الحيازى › الفصل الرابع: بعض أنواع الرهن الحيازى › ٢- رهن المنقول",
+    "paragraphs_ar": [
+      "(١) الأحكام المتعلقة بالآثار التى تترتب على حيازة المنقولات المادية والسندات التى لحاملها تسرى على رهن المنقول.",
+      "(٢) وبوجه خاص يكون للمرتهن إذا كان حسن النية أن يتمسك بحقه فى الرهن ولو كان الراهن لا يملك التصرف فى الشيء المرهون كما يجوز من جهة أخرى لكل حائز حسن النية أن يتمسك بالحق الذى كسبه على الشيء المرهون ولو كان ذلك لاحقا لتاريخ الرهن"
+    ],
+    "paragraphs_en": [
+      "The rules relating to the effects of possession of material movables and of bearer securities apply to the pledge of a movable.",
+      "A pledgee in good faith may, in particular, avail himself of his right of pledge even if the pledgor was not qualified to dispose of the thing pledged. On the other hand, a third party holder in good faith, even after the date of the pledge, may avail himself of the right he has acquired over the thing pledged."
+    ],
+    "repeal_note_ar": null,
+    "repeal_note_en": null
+  }
+]

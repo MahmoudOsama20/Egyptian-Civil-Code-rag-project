@@ -1,0 +1,62 @@
+wrong,right,note
+يترل,ينزل,"Source text corruption نز→تر (the page itself reads تر); EN confirms 'renounce'"
+الترول,النزول,Source text corruption نز→تر
+التراع,النزاع,Source text corruption نز→تر
+للتراع,للنزاع,Source text corruption نز→تر
+يترع,ينزع,Source text corruption نز→تر
+بترع,بنزع,Source text corruption نز→تر
+الترع,النزع,Source text corruption نز→تر
+والترع,والنزع,Source text corruption نز→تر
+استترال,استنزال,Source text corruption نز→تر
+استتراله,استنزاله,Source text corruption نز→تر
+يستترل,يستنزل,Source text corruption نز→تر
+ويستترل,ويستنزل,Source text corruption نز→تر
+وتستترل,وتستنزل,Source text corruption نز→تر
+التريل,النزيل,Source text corruption نز→تر (hotel guest)
+للتريل,للنزيل,Source text corruption نز→تر
+الترلاء,النزلاء,Source text corruption نز→تر (hotel guests)
+والترلاء,والنزلاء,Source text corruption نز→تر
+الكتر,الكنز,Source text corruption نز→تر (treasure)
+والكتر,والكنز,Source text corruption نز→تر
+مترلا,منزلا,"Source text corruption نز→تر; EN Article 588 'lessee of a house'"
+بترح,بنزح,"Source text corruption نز→تر; Article 567 'draining wells'"
+العاقر,العقار,"Letter-order typo in property articles (1021-1065); EN 'tenement' / 'immovable'"
+العاقرين,العقارين,Letter-order typo (Article 1026)
+إعسار التركي,إعسار التركة,"Typo ي for ة; EN Article 892 'the estate being insolvent'"
+٥١ أكتوبر,١٥ أكتوبر,"Issuance law Article 2: the code came into force on 15 October 1949; the PDF prints ٥١"
+نصرف أثر العقد,ينصرف أثر العقد,"Missing initial ي (Article 145); EN 'the effects of a contract apply'"
+ويوجه عام,وبوجه عام,"Typo ي for ب (Article 443); EN 'generally'"
+ويوجه خاص,وبوجه خاص,"Typo ي for ب (Article 1118); EN 'in particular'"
+من يجوز الحق,من يحوز الحق,"Typo ج for ح (Article 965); EN 'the possessor of a right'"
+# Broken ligatures: the PDF draws these two- or three-letter ligatures as a tiny image (a box on the page). The extractor marks each with U+FFFD; these rows restore the letters.,,
+الإيجاب� ذا,الإيجاب بهذا,Broken ligature به (Article 98)
+يعلم� ذا,يعلم بهذا,Broken ligature به (Article 128)
+قام� ذا,قام بهذا,"Broken ligature به (Articles 173, 248)"
+ا�داما,انهداما,"Broken ligature نه (Article 177); EN 'partial collapse'"
+يقوم� ذه,يقوم بهذه,Broken ligature به (Article 212)
+القضائية� ا,القضائية بها,Broken ligature به (Article 226)
+يحتج� ذا,يحتج بهذا,Broken ligature به (Article 296)
+يتمسك� ا,يتمسك بها,Broken ligature به (Article 312)
+�ائي,نهائي,"Broken ligature نه (Article 340); 'final judgment'"
+الوفاء� ذا,الوفاء بهذا,Broken ligature به (Article 342)
+تمسك� ا,تمسك بها,Broken ligature به (Article 365)
+وأخطر� ا,وأخطر بها,Broken ligature به (Article 440)
+بديو�ا,بديونها,"Broken ligature نه (Article 523); 'its debts'"
+فيلتزم� ا,فيلتزم بها,Broken ligature به (Article 614)
+من� يئة,من تهيئة,"Broken ligature ته (Article 615); EN 'preparing the land'"
+يستعين� ا,يستعين بها,Broken ligature به (Article 647)
+من� دم,من تهدم,"Broken ligature ته (Article 651); EN 'destruction'"
+إ�اء,إنهاء,"Broken ligature نه (Article 724); EN 'at the time the deposit ends'"
+أو� رد,أو لمجرد,"Broken ligature لمج (Article 785); EN 'merely by reason of'"
+ا�دد,المجدد,"Broken ligature لمج (Article 815); the rebuilt party wall"
+قرارا�م,قراراتهم,Broken ligature ته (Article 829)
+عين� ا,عين بها,Broken ligature به (Article 854)
+فأ�م,فأنهم,Broken ligature نه (Article 856)
+بذا�ا,بذاتها,Broken ligature ته (Article 906)
+المر�ن,المرتهن,"Broken ligature ته (Articles 1039-1126); EN 'mortgagee' / 'pledgee'"
+المر�نون,المرتهنون,Broken ligature ته (Article 1056)
+المر�نين,المرتهنين,Broken ligature ته (Article 1077)
+للمر�ن,للمرتهن,"Broken ligature ته (Article 1118); EN 'a pledgee'"
+�لاك,بهلاك,"Broken ligature به (Article 1102); 'destruction of the thing'"
+يتمسك� ذه,يتمسك بهذه,Broken ligature به (Article 1127)
+أ�ما,أنهما,Broken ligature نه (Article 1145)
