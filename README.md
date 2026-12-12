@@ -23,6 +23,7 @@ uv run pytest -m slow     # rebuild from the PDF and compare byte for byte
 uv run ruff check src tests
 
 uv run python scripts/eval_retrieval.py --show-misses --write-report   # score search on data/eval/dev_v0.jsonl
+uv run python scripts/eval_retrieval.py --embedders bge-m3 --write-report   # add embeddings + hybrid (downloads the model)
 ```
 
 Without uv: create a virtual environment with Python 3.10+, then
@@ -58,7 +59,7 @@ The full write-up is in [reports/extraction.md](reports/extraction.md).
 
 ```
 src/civilrag/extract/   PDF -> corpus: glyphs, layout, normalize, segment, schema, build
-src/civilrag/retrieval/ article lookup router, BM25 search, retrieval metrics
+src/civilrag/retrieval/ article lookup router, BM25, embeddings, hybrid (RRF), metrics
 scripts/                evaluation scripts
 data/eval/              dev questions with gold articles, and out-of-scope questions
 data/raw/               source PDF (to be tracked by DVC)

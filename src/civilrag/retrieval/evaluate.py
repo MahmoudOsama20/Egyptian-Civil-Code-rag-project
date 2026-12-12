@@ -6,7 +6,7 @@ import json
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from civilrag.retrieval.bm25 import BM25Index
+from civilrag.retrieval.base import Searcher
 from civilrag.retrieval.metrics import QuestionResult
 from civilrag.retrieval.router import parse_article_request
 
@@ -42,7 +42,7 @@ def load_questions(path: str | Path, valid_articles: set[int] | None = None) -> 
 
 
 def make_pipeline(
-    index: BM25Index, valid_articles: set[int], *, use_router: bool = True
+    index: Searcher, valid_articles: set[int], *, use_router: bool = True
 ) -> Callable[[str], tuple[list[int], bool]]:
     """Question -> (ranked article numbers, answered_by_router). The router goes first, search is the fallback."""
 
