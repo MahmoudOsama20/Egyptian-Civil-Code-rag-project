@@ -1,0 +1,5 @@
+{"id": "oos01", "type": "out_of_scope", "question": "اي هي عقوبة الحرامي؟", "gold_articles": [], "origin": "human", "reason": "Penal Code (theft)"}
+{"id": "oos02", "type": "out_of_scope", "question": "اعمل اي عشان اوثّق شركة قانونياً؟", "gold_articles": [], "origin": "human", "reason": "Company and investment laws (registration)"}
+{"id": "oos03", "type": "out_of_scope", "question": "لو حد خان مراته هل فيه عقوبة على دا في القانون؟", "gold_articles": [], "origin": "human", "reason": "Penal Code / personal-status law (adultery)"}
+{"id": "oos04", "type": "out_of_scope", "question": "وانا في الشغل بتاعي المدير بتاعي اتعدى عليا، اي عقوبتهه؟", "gold_articles": [], "origin": "human", "reason": "Penal Code (assault)"}
+{"id": "oos05", "type": "out_of_scope", "question": "اخانقت مع زميلي في الشغل وضربنا بعض، اي العقوبة؟", "gold_articles": [], "origin": "human", "reason": "Penal Code (assault)"}

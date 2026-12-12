@@ -1,0 +1,20 @@
+{"id": "q01", "type": "article_number", "question": "ماذا تنص المادة ١٤٧؟", "gold_articles": [147], "origin": "drafted"}
+{"id": "q02", "type": "article_number", "question": "اشرح لي المادة 163", "gold_articles": [163], "origin": "drafted"}
+{"id": "q03", "type": "article_number", "question": "ما نص المادة رقم ٢٢٦؟", "gold_articles": [226], "origin": "drafted"}
+{"id": "q04", "type": "legal_terms", "question": "ما تعريف عقد البيع في القانون المدني؟", "gold_articles": [418], "origin": "drafted"}
+{"id": "q05", "type": "legal_terms", "question": "ما شروط إبطال العقد للغلط الجوهري؟", "gold_articles": [120], "origin": "drafted"}
+{"id": "q06", "type": "legal_terms", "question": "متى يجوز إبطال العقد للتدليس؟", "gold_articles": [125], "origin": "drafted"}
+{"id": "q07", "type": "legal_terms", "question": "ما مدة التقادم العادي للالتزامات؟", "gold_articles": [374], "origin": "drafted"}
+{"id": "q08", "type": "legal_terms", "question": "ما مسئولية المتبوع عن الضرر الذي يحدثه تابعه؟", "gold_articles": [174], "origin": "drafted"}
+{"id": "q09", "type": "legal_terms", "question": "ما هو سن الرشد وما أثره على كمال الأهلية؟", "gold_articles": [44], "origin": "drafted"}
+{"id": "q10", "type": "legal_terms", "question": "ما تعريف عقد الكفالة؟", "gold_articles": [772], "origin": "drafted"}
+{"id": "q11", "type": "plain", "question": "اشتريت شقة بعقد عرفي ولم أسجلها، هل أصبحت مالكا لها؟", "gold_articles": [934], "origin": "drafted"}
+{"id": "q12", "type": "plain", "question": "كلب جاري عضني، هل يتحمل مسؤولية إصابتي؟", "gold_articles": [176], "origin": "drafted"}
+{"id": "q13", "type": "plain", "question": "هل يجوز الاتفاق على فائدة أعلى من الفائدة القانونية؟", "gold_articles": [227], "origin": "drafted"}
+{"id": "q14", "type": "plain", "question": "ولد عمره خمسة عشر عاما اشترى هاتفا بنقوده، هل الشراء صحيح؟", "gold_articles": [111], "origin": "drafted"}
+{"id": "q15", "type": "plain", "question": "وضعت يدي على أرض لا أملكها أكثر من خمسة عشر عاما، هل أتملكها؟", "gold_articles": [968], "origin": "drafted"}
+{"id": "q16", "type": "plain", "question": "بنى لي مقاول بيتا وتشقق بعد خمس سنوات، من المسؤول؟", "gold_articles": [651], "origin": "drafted"}
+{"id": "q17", "type": "plain", "question": "ماذا يحدث لعقد الإيجار لو احترقت الشقة بالكامل؟", "gold_articles": [569], "origin": "drafted"}
+{"id": "q18", "type": "colloquial", "question": "اشتريت عربية واكتشفت فيها عيب مش باين وقت الشراء، أعمل إيه؟", "gold_articles": [447], "origin": "drafted"}
+{"id": "q19", "type": "colloquial", "question": "خبطت واحد بالغلط وانا ماشي راكب العربية، اي العمل دلوقتي؟", "gold_articles": [163, 178], "origin": "human"}
+{"id": "q20", "type": "colloquial", "question": "واحد وهبني فلوس وبعدين عايز يرجع فيها، ينفع؟", "gold_articles": [500, 501, 502], "origin": "drafted"}

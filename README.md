@@ -21,6 +21,8 @@ uv run civilrag-extract   # PDF -> data/corpus/ (about 25 s)
 uv run pytest             # unit, corpus and golden tests (about 1 s)
 uv run pytest -m slow     # rebuild from the PDF and compare byte for byte
 uv run ruff check src tests
+
+uv run python scripts/eval_retrieval.py --show-misses --write-report   # score search on data/eval/dev_v0.jsonl
 ```
 
 Without uv: create a virtual environment with Python 3.10+, then
@@ -56,6 +58,9 @@ The full write-up is in [reports/extraction.md](reports/extraction.md).
 
 ```
 src/civilrag/extract/   PDF -> corpus: glyphs, layout, normalize, segment, schema, build
+src/civilrag/retrieval/ article lookup router, BM25 search, retrieval metrics
+scripts/                evaluation scripts
+data/eval/              dev questions with gold articles, and out-of-scope questions
 data/raw/               source PDF (to be tracked by DVC)
 data/corpus/            built corpus (to be tracked by DVC)
 data/corrections.csv    reviewed word fixes
