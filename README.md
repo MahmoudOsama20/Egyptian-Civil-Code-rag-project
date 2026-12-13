@@ -3,9 +3,10 @@
 Arabic legal question answering over the Egyptian Civil Code (Law 131 of 1948),
 built as the Track B (LLM/RAG) final project of the ITI × MLOps MENA course.
 
-**Status:** Phase 1A done: the source PDF is turned into a clean, tested,
-bilingual corpus of all 1,149 articles. Retrieval, serving and the MLOps stack
-come next (see the project plan).
+**Status:** Stage A (retrieval) done. The source PDF is a clean, tested,
+bilingual corpus of all 1,149 articles, and retrieval is chosen and measured:
+questions that name an article go straight to it, all others go to BGE-M3
+dense search. Answer generation, serving and the MLOps stack come next.
 
 ## Quick start
 
@@ -22,9 +23,14 @@ uv run pytest             # unit, corpus and golden tests (about 1 s)
 uv run pytest -m slow     # rebuild from the PDF and compare byte for byte
 uv run ruff check src tests
 
-uv run python scripts/eval_retrieval.py --show-misses --write-report   # score search on data/eval/dev_v0.jsonl
-uv run python scripts/eval_retrieval.py --embedders bge-m3 --write-report   # add embeddings + hybrid (downloads the model)
+# Score retrieval on data/eval/dev_v1.jsonl (the first run downloads BGE-M3 and embeds the articles)
+uv run python scripts/eval_retrieval.py --tokenizers stem --embedders bge-m3 --show-misses --write-report
+# Add reranked rows (slow on CPU: 4-11 s per question)
+uv run python scripts/eval_retrieval.py --tokenizers stem --embedders bge-m3 --rerank --pool 20 --write-report
 ```
+
+`data/eval/test_v1.jsonl` is a held-out test set. The script refuses to score it
+unless you pass `--allow-test`; use it only at a release, never for tuning.
 
 Without uv: create a virtual environment with Python 3.10+, then
 `pip install -e ".[dev]"` and run the same commands without `uv run`.
@@ -55,17 +61,29 @@ text is known to be defective.
 
 The full write-up is in [reports/extraction.md](reports/extraction.md).
 
+## Retrieval results
+
+On the 36 dev questions that need search (`dev_v1`, half of them real questions
+people asked online), BGE-M3 finds a correct article in the top 5 for 58% of
+questions, against 33% for BM25 keyword search. Fusing the two and adding a
+cross-encoder reranker did not do better. Each choice and its numbers are in
+[reports/decisions.md](reports/decisions.md); the full tables are in
+[reports/retrieval.md](reports/retrieval.md); the chosen settings are in
+[configs/retrieval.yaml](configs/retrieval.yaml).
+
 ## Layout
 
 ```
 src/civilrag/extract/   PDF -> corpus: glyphs, layout, normalize, segment, schema, build
-src/civilrag/retrieval/ article lookup router, BM25, embeddings, hybrid (RRF), metrics
+src/civilrag/retrieval/ article lookup router, BM25, embeddings, hybrid (RRF), reranker, metrics
 scripts/                evaluation scripts
-data/eval/              dev questions with gold articles, and out-of-scope questions
+configs/                chosen pipeline settings
+data/eval/              dev and held-out test questions with gold articles, out-of-scope questions
+data/index/             cached article vectors (git-ignored, rebuilt automatically)
 data/raw/               source PDF (to be tracked by DVC)
 data/corpus/            built corpus (to be tracked by DVC)
 data/corrections.csv    reviewed word fixes
 data/source_issues.json reviewed article-level fixes and flags
 tests/                  unit, corpus, golden and end-to-end tests
-reports/                write-ups
+reports/                write-ups and the decision log
 ```
