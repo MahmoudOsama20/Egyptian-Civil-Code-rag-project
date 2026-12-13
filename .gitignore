@@ -26,3 +26,6 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Run outputs (summaries go to reports/)
+/runs/

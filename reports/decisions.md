@@ -51,3 +51,18 @@ best). Two levers to test next, both cheaper than a cross-encoder:
 
 Several of these misses are on `check` items, where another article may also be a correct answer. The gold
 labels must not be changed to fit the retriever; they go to the lawyer review before step 8.
+
+## Step 5: answer model and prompt (2026-12-13)
+
+Question set: `dev_v1` (39 in scope) plus 9 dev out-of-scope questions. Reviewed by reading every answer
+against its articles; details in `reports/generation_review.md`.
+
+| Run | Setting | Result |
+|---|---|---|
+| 1 | qwen3:4b, prompt v1, thinking off | valid JSON 100%; of 32 answers 12 correct, 8 partly, 12 wrong; 7 safe abstentions; 7/9 out-of-scope declined; mean 4.9 s |
+| 2 | qwen3:4b, prompt v2 (quote first), thinking off | worse: bare "لا" answers and wrong abstentions; stopped at question 29 |
+| 3 | qwen3:4b, prompt v1, thinking on | about 160 s per answer, replies cut off at the token cap; stopped after 2 |
+
+Chosen for development: **qwen3:4b, prompt v1, thinking off**. qwen3.5:4b (3.3-4.0 GB) was not tried because
+it does not fit the 4 GB GPU; even qwen3:4b runs about 26% on the CPU. Answer quality is the open problem and
+is decided by a model bake-off on a larger GPU, not on the laptop.
