@@ -6,7 +6,8 @@ built as the Track B (LLM/RAG) final project of the ITI × MLOps MENA course.
 **Status:** Stage A (retrieval) done. The source PDF is a clean, tested,
 bilingual corpus of all 1,149 articles, and retrieval is chosen and measured:
 questions that name an article go straight to it, all others go to BGE-M3
-dense search. Answer generation, serving and the MLOps stack come next.
+dense search. A local model (qwen3:4b via Ollama) writes a short Arabic answer
+citing the articles it used. Answer checks, serving and the MLOps stack come next.
 
 ## Quick start
 
@@ -27,6 +28,13 @@ uv run ruff check src tests
 uv run python scripts/eval_retrieval.py --tokenizers stem --embedders bge-m3 --show-misses --write-report
 # Add reranked rows (slow on CPU: 4-11 s per question)
 uv run python scripts/eval_retrieval.py --tokenizers stem --embedders bge-m3 --rerank --pool 20 --write-report
+```
+
+Answers need [Ollama](https://ollama.com/download) running with `ollama pull qwen3:4b`:
+
+```bash
+uv run python scripts/answer.py "هل يجوز للمؤجر أن يرفض إصلاح السقف؟"   # one question
+uv run python scripts/eval_generation.py                                  # all dev questions -> reports/generation.md
 ```
 
 `data/eval/test_v1.jsonl` is a held-out test set. The script refuses to score it
@@ -71,15 +79,24 @@ cross-encoder reranker did not do better. Each choice and its numbers are in
 [reports/retrieval.md](reports/retrieval.md); the chosen settings are in
 [configs/retrieval.yaml](configs/retrieval.yaml).
 
+## Answer results
+
+With qwen3:4b on the laptop GPU, every reply is valid JSON and no answer cites an article the model was not
+shown, but a 4B model's legal reasoning is weak: of 32 answers to dev questions, 12 were correct and 12
+wrong on review. The review, question by question, is in
+[reports/generation_review.md](reports/generation_review.md).
+
 ## Layout
 
 ```
 src/civilrag/extract/   PDF -> corpus: glyphs, layout, normalize, segment, schema, build
 src/civilrag/retrieval/ article lookup router, BM25, embeddings, hybrid (RRF), reranker, metrics
+src/civilrag/generate/  prompt, Ollama client with schema-checked replies, answer pipeline, answer metrics
 scripts/                evaluation scripts
 configs/                chosen pipeline settings
 data/eval/              dev and held-out test questions with gold articles, out-of-scope questions
 data/index/             cached article vectors (git-ignored, rebuilt automatically)
+runs/                   every answer of every evaluation run (git-ignored)
 data/raw/               source PDF (to be tracked by DVC)
 data/corpus/            built corpus (to be tracked by DVC)
 data/corrections.csv    reviewed word fixes

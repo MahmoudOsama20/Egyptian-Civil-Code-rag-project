@@ -1,0 +1,11 @@
+# Answer model, served by Ollama on the laptop GPU (RTX 3050, 4 GB).
+llm:
+  model: qwen3:4b         # 2.5 GB, fits the 4 GB GPU; qwen3.5:4b (3.3-4.0 GB) would spill to the CPU
+  host: null              # null = http://localhost:11434
+  num_ctx: 3072           # prompts are about 1,400 tokens; a smaller context leaves VRAM for the model
+  temperature: 0.0
+  think: false            # reasoning off by default; scripts/eval_generation.py --think turns it on
+  max_tokens: 768         # cap on the reply, so a looping generation cannot hang a run
+  max_tokens_thinking: 2048
+  timeout_s: 180
+prompt_version: v1        # v2 (quote first) made qwen3:4b worse; kept for comparison with --prompt v2
