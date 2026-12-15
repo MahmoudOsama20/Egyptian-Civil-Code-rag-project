@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from civilrag.generate.llm import BackendUnavailable
 from civilrag.generate.pipeline import build_pipeline
 
 
@@ -19,7 +20,11 @@ def main() -> None:
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # Arabic in the Windows console
 
-    result = build_pipeline(model=args.model).answer(args.question)
+    try:
+        pipeline = build_pipeline(model=args.model)
+    except BackendUnavailable as exc:
+        sys.exit(f"error: {exc}")
+    result = pipeline.answer(args.question)
     print(f"retrieved: {result.retrieved} ({'router' if result.routed else 'search'})")
     print(
         f"model: {result.model}, {result.seconds:.1f} s, tokens in/out: {result.prompt_tokens}/{result.output_tokens}"

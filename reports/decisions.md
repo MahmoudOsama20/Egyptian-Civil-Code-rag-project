@@ -66,3 +66,49 @@ against its articles; details in `reports/generation_review.md`.
 Chosen for development: **qwen3:4b, prompt v1, thinking off**. qwen3.5:4b (3.3-4.0 GB) was not tried because
 it does not fit the 4 GB GPU; even qwen3:4b runs about 26% on the CPU. Answer quality is the open problem and
 is decided by a model bake-off on a larger GPU, not on the laptop.
+
+## Step 6: answer checks (2026-12-15)
+
+Following citation-checking work such as ALCE (Gao et al. 2023), every answer now passes through
+`src/civilrag/generate/guard.py` before it is shown:
+
+1. A citation the model was not shown is removed; an article number named in the text but not shown is logged.
+2. A quoted passage that does not appear in the shown articles is logged.
+3. The system answers "not covered" when the model declines, when no valid citation is left, when the reply
+   could not be parsed, or when the best search score is below `abstention.abstain_below`.
+4. A cited article with a defect in the source PDF (519, 970, 1022, 1060) carries a warning.
+
+**Threshold: 0.51** (`scripts/tune_abstention.py`, search only, dev questions). It sits in a gap between
+scores: it declines 4 of 9 out-of-scope and 1 of 36 in-scope questions. The script's own pick, 0.524, sat on
+a question's score and declined 2 more in-scope questions to catch 2 more out-of-scope ones, which the
+no-citation rule already declines. The reranker score was not used: it gave no gain in step 4 and costs
+4-15 s per question.
+
+Result (run 4, checks live, details in `reports/generation_review.md`):
+
+| | Run 1, no checks | Run 4, checks live |
+|---|---|---|
+| Answers citing a gold article | 0.47 | 0.75 |
+| Citation precision | 0.37 | 0.57 |
+| Answers citing an article not shown | 0 | 0 |
+| Out-of-scope declined | 7/9 | 8/9 |
+| Correct / wrong among answers shown | 38% / 38% | 50% / 30% |
+| In-scope questions answered | 0.82 | 0.51 |
+
+The roadmap's "done when" holds: no shown answer cites an article outside the retrieved set, and at least
+4 of 5 out-of-scope questions are declined. The price is coverage: half of the in-scope questions now get
+"not covered", mostly because the model replies with a bare "لا", which no check can turn into an answer.
+
+Also in this step: the scripts check that Ollama is up before starting and stop after 3 failed calls in a
+row, so a stopped server can no longer produce a run of fake declines.
+
+Open:
+
+- The 6 wrong answers all cite a real, shown article. Only a stronger model fixes them: the model bake-off on
+  a larger GPU after step 7.
+- The bare "لا" replies (13 of 48) are the main cost to coverage; also for the bake-off.
+- The corpus does not record later court rulings: article 502(هـ) was partly struck down in 2021 (see d35 in
+  the review). For the lawyer review before step 8.
+- The low-score check runs after the model, so it saves no time. In step 7 it moves before the model call,
+  where API latency matters.
+

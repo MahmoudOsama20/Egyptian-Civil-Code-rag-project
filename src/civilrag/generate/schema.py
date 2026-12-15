@@ -23,6 +23,18 @@ class ModelAnswer(BaseModel):
     abstained: bool = Field(description="true إذا كانت المواد المعطاة لا تجيب عن السؤال")
 
 
+class FinalAnswer(BaseModel):
+    """What the user sees, after the checks."""
+
+    answer: str
+    cited_articles: list[int]
+    abstained: bool
+    abstain_reason: str | None = None  # "model", "low_retrieval_score", "no_valid_citation", "unparsed"
+    warnings: list[str] = Field(default_factory=list)  # shown to the user
+    guard_events: list[str] = Field(default_factory=list)  # logged for monitoring, not shown
+    top_score: float | None = None
+
+
 class GenerationResult(BaseModel):
     """One answered question, with everything needed to audit it."""
 
@@ -36,3 +48,5 @@ class GenerationResult(BaseModel):
     prompt_tokens: int | None = None
     output_tokens: int | None = None
     seconds: float | None = None
+    top_score: float | None = None  # similarity of the best search hit; None when the router answered
+    final: FinalAnswer | None = None  # what the user sees after the checks in guard.py

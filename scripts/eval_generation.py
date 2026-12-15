@@ -16,18 +16,26 @@ import sys
 import time
 from pathlib import Path
 
+from civilrag.generate.llm import BackendUnavailable
 from civilrag.generate.metrics import Scored, summarize
 from civilrag.generate.pipeline import build_pipeline
 
 METRICS = [
     ("valid_json", "Valid JSON"),
     ("gold_retrieved", "Gold article retrieved (in scope)"),
+    ("answered_in_scope", "In-scope questions answered (not declined)"),
     ("answered_cites_gold", "Answers citing a gold article"),
-    ("answers_without_citation", "Answers with no citation"),
+    ("citation_precision", "Citation precision (cited articles that are gold)"),
+    ("citation_recall", "Citation recall (gold articles that are cited)"),
     ("one_word_answers", "One- or two-word answers"),
-    ("answers_citing_unseen", "Answers citing an article not shown to the model"),
-    ("abstained_in_scope", "Abstained on in-scope questions"),
-    ("abstained_out_of_scope", "Abstained on out-of-scope questions"),
+    ("raw_one_word_answers", "Raw one- or two-word model replies, before the guard (count)"),
+    ("raw_answers_citing_unseen", "Raw model answers citing an article not shown (before the guard)"),
+    ("answers_citing_unseen", "Final answers citing an article not shown (must be 0)"),
+    ("abstained_out_of_scope", "Out-of-scope questions declined"),
+    ("dropped_citations", "Citations removed by the guard (count)"),
+    ("unverified_quotes", "Quotes not found in the articles (count)"),
+    ("abstained_low_score", "Declined for a low search score (count)"),
+    ("abstained_no_citation", "Declined for having no valid citation (count)"),
     ("mean_seconds", "Mean seconds per answer"),
     ("p95_seconds", "p95 seconds per answer"),
 ]
@@ -40,6 +48,9 @@ def read_jsonl(path: str) -> list[dict]:
 
 def cell(text: str) -> str:
     return text.replace("|", "/").replace("\n", " ")
+
+
+MAX_FAILURES_IN_A_ROW = 3
 
 
 def main() -> None:
@@ -64,28 +75,46 @@ def main() -> None:
     if args.limit:
         oos = oos[: max(1, args.limit // 4)]
 
-    pipeline = build_pipeline(
-        model=args.model, think=True if args.think else None, prompt_version=args.prompt, num_ctx=args.num_ctx
-    )
+    try:
+        pipeline = build_pipeline(
+            model=args.model, think=True if args.think else None, prompt_version=args.prompt, num_ctx=args.num_ctx
+        )
+    except BackendUnavailable as exc:
+        sys.exit(f"error: {exc}")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     tag = f"{pipeline.model_name.replace(':', '-')}_{pipeline.prompt_version}{'_think' if args.think else ''}"
     run_path = Path("runs") / f"generation_{tag}_{stamp}.jsonl"
     run_path.parent.mkdir(exist_ok=True)
 
     scored: list[Scored] = []
+    failures_in_a_row = 0
     with run_path.open("w", encoding="utf-8", newline="\n") as fh:
         for i, (qid, qtype, text, gold) in enumerate(questions + oos, 1):
             result = pipeline.answer(text)
+            # A server that dies mid-run makes every later answer an error; stop instead of scoring them,
+            # and leave the report untouched so a broken run never replaces a good one.
+            failures_in_a_row = failures_in_a_row + 1 if result.raw.startswith("ERROR") else 0
+            if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
+                sys.exit(
+                    f"error: {MAX_FAILURES_IN_A_ROW} model calls in a row failed ({result.raw[:160]}). "
+                    f"Stopped; {args.report} was not changed. Partial answers are in {run_path}."
+                )
             row = Scored(qid, qtype, tuple(gold), result)
             scored.append(row)
             fh.write(json.dumps({"id": qid, "type": qtype, "gold": gold, **result.model_dump()}, ensure_ascii=False))
             fh.write("\n")
             flag = "ok " if result.parse_ok else "BAD"
-            print(f"[{i}/{len(questions) + len(oos)}] {flag} {qid} cited={row.cited} gold={gold} {result.seconds:.1f}s")
+            declined = f" declined({result.final.abstain_reason})" if result.final and result.final.abstained else ""
+            print(
+                f"[{i}/{len(questions) + len(oos)}] {flag} {qid} cited={row.cited} gold={gold}{declined} "
+                f"{result.seconds:.1f}s"
+            )
 
     summary = summarize(scored)
     table = "| Metric | Value |\n|---|---|\n" + "".join(
-        f"| {label} | {summary[key]:.2f} |\n" for key, label in METRICS if key in summary
+        f"| {label} | {summary[key]:.2f} |\n" if isinstance(summary[key], float) else f"| {label} | {summary[key]} |\n"
+        for key, label in METRICS
+        if key in summary
     )
     print("\n" + table)
 
