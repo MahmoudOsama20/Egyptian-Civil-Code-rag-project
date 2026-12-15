@@ -107,8 +107,9 @@ def test_summary_rates():
     assert s["valid_json"] == pytest.approx(4 / 5)
     assert s["gold_retrieved"] == pytest.approx(3 / 4)
     assert s["answered_cites_gold"] == pytest.approx(1 / 3)
-    assert s["answers_citing_unseen"] == pytest.approx(1 / 4)
+    assert s["raw_answers_citing_unseen"] == pytest.approx(1 / 4)
     assert s["abstained_out_of_scope"] == 1.0
+    assert s["raw_one_word_answers"] == 3  # "x" from a, b, c; the declined and unparsed rows do not count
 
 
 @needs_corpus
@@ -167,3 +168,44 @@ def test_a_failed_call_becomes_an_unparsed_reply_not_a_crash():
     answer, reply = ask(Broken(), [{"role": "user", "content": "q"}])
     assert answer is None
     assert reply.content.startswith("ERROR TimeoutError")
+
+
+class _FakeClient:
+    def __init__(self, exc: Exception | None):
+        self._exc = exc
+
+    def show(self, model: str):
+        if self._exc:
+            raise self._exc
+        return {"model": model}
+
+
+def _backend_with(exc: Exception | None):
+    from civilrag.generate.llm import OllamaBackend
+
+    backend = OllamaBackend.__new__(OllamaBackend)  # skip __init__: no ollama server or package needed
+    backend.model = "qwen3:4b"
+    backend._client = _FakeClient(exc)
+    return backend
+
+
+def test_check_ready_passes_when_model_is_served():
+    _backend_with(None).check_ready()
+
+
+def test_check_ready_explains_a_stopped_server():
+    import pytest
+
+    from civilrag.generate.llm import BackendUnavailable
+
+    with pytest.raises(BackendUnavailable, match="not running"):
+        _backend_with(ConnectionError("Failed to connect to Ollama")).check_ready()
+
+
+def test_check_ready_explains_a_missing_model():
+    import pytest
+
+    from civilrag.generate.llm import BackendUnavailable
+
+    with pytest.raises(BackendUnavailable, match="ollama pull qwen3:4b"):
+        _backend_with(RuntimeError("model 'qwen3:4b' not found")).check_ready()

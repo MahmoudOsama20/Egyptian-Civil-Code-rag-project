@@ -22,3 +22,10 @@ hybrid:
   sparse_tokenizer: stem
   rrf_k: 60
   depth: 50
+
+abstention:
+  # Answer "not covered" when the best BGE-M3 cosine score is below this. Set by scripts/tune_abstention.py
+  # on dev questions; null turns the rule off. 0.51 sits in a gap (out-of-scope 0.508 / 0.515, in-scope
+  # 0.401 / 0.517): it declines 4/9 out-of-scope and 1/36 in-scope dev questions. The script's 0.524 cost
+  # 3 in-scope questions for 2 more out-of-scope ones, which the no-valid-citation rule mostly catches anyway.
+  abstain_below: 0.51

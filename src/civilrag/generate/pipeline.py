@@ -8,6 +8,7 @@ from typing import Any
 import yaml
 
 from civilrag.extract.schema import Article
+from civilrag.generate.guard import apply_guards
 from civilrag.generate.llm import ChatBackend, OllamaBackend, ask
 from civilrag.generate.prompt import build_messages
 from civilrag.generate.schema import GenerationResult
@@ -32,6 +33,7 @@ class AnswerPipeline:
         top_k: int = 5,
         use_router: bool = True,
         prompt_version: str = "v1",
+        abstain_below: float | None = None,
     ):
         self._by_number = {a.article_number: a for a in articles}
         self._valid = set(self._by_number)
@@ -41,16 +43,19 @@ class AnswerPipeline:
         self.top_k = top_k
         self.use_router = use_router
         self.prompt_version = prompt_version
+        self.abstain_below = abstain_below
 
-    def retrieve(self, question: str) -> tuple[list[int], bool]:
+    def retrieve(self, question: str) -> tuple[list[int], bool, float | None]:
+        """(article numbers, answered by the router, best search score or None)."""
         if self.use_router:
             named = parse_article_request(question, self._valid)
             if named:
-                return named[: self.top_k], True
-        return [n for n, _ in self.searcher.search(question, k=self.top_k)], False
+                return named[: self.top_k], True, None
+        hits = self.searcher.search(question, k=self.top_k)
+        return [n for n, _ in hits], False, (hits[0][1] if hits else None)
 
     def answer(self, question: str) -> GenerationResult:
-        numbers, routed = self.retrieve(question)
+        numbers, routed, top_score = self.retrieve(question)
         messages = build_messages(question, [self._by_number[n] for n in numbers], self.prompt_version)
         parsed, reply = ask(self.backend, messages)
         return GenerationResult(
@@ -64,6 +69,15 @@ class AnswerPipeline:
             prompt_tokens=reply.prompt_tokens,
             output_tokens=reply.output_tokens,
             seconds=reply.seconds,
+            top_score=top_score,
+            final=apply_guards(
+                parsed,
+                numbers,
+                self._by_number,
+                routed=routed,
+                top_score=top_score,
+                abstain_below=self.abstain_below,
+            ),
         )
 
 
@@ -81,9 +95,6 @@ def build_pipeline(
     from civilrag.retrieval.embed import SPECS, DenseIndex, SentenceTransformerEmbedder
 
     rcfg, gcfg = load_config(retrieval_config), load_config(generation_config)
-    articles = load_articles(corpus)
-    key = rcfg["retriever"]["embedder"]
-    searcher = DenseIndex(articles, SentenceTransformerEmbedder(SPECS[key]), key)
     llm = gcfg["llm"]
     name = model or llm["model"]
     backend = OllamaBackend(
@@ -95,6 +106,11 @@ def build_pipeline(
         max_tokens=llm.get("max_tokens_thinking", 2048) if (think or llm["think"]) else llm.get("max_tokens", 768),
         timeout_s=llm.get("timeout_s", 180),
     )
+    # Checked before the embedding model loads, so a stopped Ollama fails in a second, not after a full run.
+    backend.check_ready()
+    articles = load_articles(corpus)
+    key = rcfg["retriever"]["embedder"]
+    searcher = DenseIndex(articles, SentenceTransformerEmbedder(SPECS[key]), key)
     return AnswerPipeline(
         articles,
         searcher,
@@ -103,4 +119,5 @@ def build_pipeline(
         top_k=rcfg["retriever"]["top_k"],
         use_router=rcfg.get("router", True),
         prompt_version=prompt_version or gcfg.get("prompt_version", "v1"),
+        abstain_below=rcfg.get("abstention", {}).get("abstain_below"),
     )

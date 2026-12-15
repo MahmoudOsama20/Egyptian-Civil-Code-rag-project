@@ -31,6 +31,10 @@ class ChatBackend(Protocol):
     def chat(self, messages: Sequence[dict[str, str]], *, json_schema: dict[str, Any] | None) -> LLMReply: ...
 
 
+class BackendUnavailable(RuntimeError):
+    """The language model server cannot be reached or cannot serve the configured model."""
+
+
 class OllamaBackend:
     def __init__(
         self,
@@ -53,6 +57,19 @@ class OllamaBackend:
         self._options = {"temperature": temperature, "num_ctx": num_ctx, "num_predict": max_tokens}
         self._think = think
         self._keep_alive = keep_alive
+
+    def check_ready(self) -> None:
+        """Fail fast, before any question is asked, if Ollama is not running or the model is not pulled."""
+        try:
+            self._client.show(self.model)
+        except ConnectionError as exc:
+            raise BackendUnavailable(
+                "Ollama is not running. Start the Ollama app (or run `ollama serve`), then try again."
+            ) from exc
+        except Exception as exc:  # ollama.ResponseError when the model is missing
+            raise BackendUnavailable(
+                f"Ollama is running but cannot load model {self.model!r}: {exc}. Run `ollama pull {self.model}`."
+            ) from exc
 
     def chat(self, messages: Sequence[dict[str, str]], *, json_schema: dict[str, Any] | None) -> LLMReply:
         started = time.perf_counter()

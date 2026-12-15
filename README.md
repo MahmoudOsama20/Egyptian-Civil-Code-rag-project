@@ -7,7 +7,8 @@ built as the Track B (LLM/RAG) final project of the ITI × MLOps MENA course.
 bilingual corpus of all 1,149 articles, and retrieval is chosen and measured:
 questions that name an article go straight to it, all others go to BGE-M3
 dense search. A local model (qwen3:4b via Ollama) writes a short Arabic answer
-citing the articles it used. Answer checks, serving and the MLOps stack come next.
+citing the articles it used, and every answer passes citation and abstention checks before it is shown.
+Serving and the MLOps stack come next.
 
 ## Quick start
 
@@ -35,6 +36,8 @@ Answers need [Ollama](https://ollama.com/download) running with `ollama pull qwe
 ```bash
 uv run python scripts/answer.py "هل يجوز للمؤجر أن يرفض إصلاح السقف؟"   # one question
 uv run python scripts/eval_generation.py                                  # all dev questions -> reports/generation.md
+uv run python scripts/tune_abstention.py                                  # pick the "not covered" score threshold
+uv run python scripts/rescore_run.py runs/<run>.jsonl                     # re-check a saved run, no model needed
 ```
 
 `data/eval/test_v1.jsonl` is a held-out test set. The script refuses to score it
@@ -83,7 +86,12 @@ cross-encoder reranker did not do better. Each choice and its numbers are in
 
 With qwen3:4b on the laptop GPU, every reply is valid JSON and no answer cites an article the model was not
 shown, but a 4B model's legal reasoning is weak: of 32 answers to dev questions, 12 were correct and 12
-wrong on review. The review, question by question, is in
+wrong on review. The answer checks (`src/civilrag/generate/guard.py`) remove citations of articles the model
+was not shown, flag quotes that are not in the article, decline answers with no valid citation or a weak
+search match, and warn on the four articles whose source text is defective. With the checks live, answers
+citing a correct article rise from 47% to 75%, wrong answers among those shown fall from 38% to 30%, and 8 of 9
+out-of-scope questions are declined. The cost is coverage: half of the in-scope questions get "not covered",
+mostly because the model replies with a bare "لا". The review, question by question, is in
 [reports/generation_review.md](reports/generation_review.md).
 
 ## Layout
@@ -91,7 +99,7 @@ wrong on review. The review, question by question, is in
 ```
 src/civilrag/extract/   PDF -> corpus: glyphs, layout, normalize, segment, schema, build
 src/civilrag/retrieval/ article lookup router, BM25, embeddings, hybrid (RRF), reranker, metrics
-src/civilrag/generate/  prompt, Ollama client with schema-checked replies, answer pipeline, answer metrics
+src/civilrag/generate/  prompt, Ollama client with schema-checked replies, answer checks, pipeline, metrics
 scripts/                evaluation scripts
 configs/                chosen pipeline settings
 data/eval/              dev and held-out test questions with gold articles, out-of-scope questions
